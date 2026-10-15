@@ -1,21 +1,20 @@
 # Gestão de Armazém
 
-Sistema de gestão de armazém (WMS) — controle de estoque, localizações, movimentações e
-pedidos de recebimento/expedição. Full-stack: API em .NET, front-end em React.
+Sistema de gestão de armazém (WMS) — controle de estoque, localizações, movimentações e pedidos de recebimento/expedição. Full-stack: API em .NET, front-end em React.
 
 ## Stack
 
-| Camada          | Tecnologia                                    |
-|-----------------|------------------------------------------------|
-| Back-end        | .NET 8 (Web API)                               |
-| Acesso a dados  | Dapper                                          |
-| Banco de dados  | SQL Server                                      |
-| Migrações       | DbUp (`GestaoArmazem.Database`)                 |
-| Autenticação    | JWT + refresh token (bcrypt para hash de senha) |
-| Logging         | Serilog (console + arquivo)                     |
-| Testes          | xUnit + Moq (back-end), Vitest + Testing Library (front-end), testes de integração contra SQL Server local |
-| Front-end       | React 19 + TypeScript, Vite 8                   |
-| Estilização     | Tailwind CSS v4                                 |
+| Camada         | Tecnologia                                                                                                 |
+| -------------- | ---------------------------------------------------------------------------------------------------------- |
+| Back-end       | .NET 8 (Web API)                                                                                           |
+| Acesso a dados | Dapper                                                                                                     |
+| Banco de dados | SQL Server                                                                                                 |
+| Migrações      | DbUp (`GestaoArmazem.Database`)                                                                            |
+| Autenticação   | JWT + refresh token (bcrypt para hash de senha)                                                            |
+| Logging        | Serilog (console + arquivo)                                                                                |
+| Testes         | xUnit + Moq (back-end), Vitest + Testing Library (front-end), testes de integração contra SQL Server local |
+| Front-end      | React 19 + TypeScript, Vite 8                                                                              |
+| Estilização    | Tailwind CSS v4                                                                                            |
 
 ## Estrutura do repositório
 
@@ -93,17 +92,20 @@ pedidos de recebimento/expedição. Full-stack: API em .NET, front-end em React.
 ### Rodando os testes
 
 Back-end (unitários — mockam os repositórios, não tocam banco):
+
 ```
 dotnet test GestaoArmazem/tests/GestaoArmazem.Application.Tests
 ```
 
 Back-end (integração — contra SQL Server real, ver seção "Observabilidade, Segurança e
 Testes de Integração"):
+
 ```
 dotnet test GestaoArmazem/tests/GestaoArmazem.IntegrationTests
 ```
 
 Front-end (a partir de `Front/`, com as dependências já instaladas):
+
 ```
 npm test          # roda uma vez e sai (bom para CI)
 npm run test:watch  # fica observando os arquivos
@@ -175,6 +177,7 @@ pesa no carregamento inicial do app (~425KB à parte do bundle principal).
 - **RN08** — transferência debita origem e credita destino na mesma transação (`IUnitOfWork`).
 
 Notas de implementação:
+
 - **Pedidos de Recebimento**: a inserção de pedido+itens é atômica (transação local no
   repositório). Já a confirmação de item (entrada em estoque + atualização do pedido) é
   executada em passos sequenciais, não em uma única transação distribuída — suficiente para
@@ -263,6 +266,7 @@ ambiente local:
 
 **Unitários** (`GestaoArmazem.Application.Tests`, xUnit + Moq): cobrem as regras de negócio
 críticas com os repositórios mockados — nunca tocam banco de dados real.
+
 ```
 dotnet test GestaoArmazem/tests/GestaoArmazem.Application.Tests
 ```
@@ -270,6 +274,7 @@ dotnet test GestaoArmazem/tests/GestaoArmazem.Application.Tests
 **Integração** (`GestaoArmazem.IntegrationTests`): contra SQL Server real, sem Docker — ver a
 seção "Observabilidade, Segurança e Testes de Integração" acima para detalhes completos
 (o que está coberto, como configurar outra instância, por que isso importa).
+
 ```
 dotnet test GestaoArmazem/tests/GestaoArmazem.IntegrationTests
 ```
@@ -296,6 +301,7 @@ depender de nenhum navegador real). **177 testes em 37 arquivos**, cobrindo:
   tratamento do erro `{ erro: "..." }` do backend.
 
 Rodando (a partir de `Front/`, com as dependências já instaladas):
+
 ```
 npm test           # roda uma vez e sai (bom para CI)
 npm run test:watch # fica observando os arquivos
@@ -326,17 +332,17 @@ token, logout, rate limit), Fornecedores, Clientes, Pedidos de Recebimento e Exp
 (incluindo cancelamento), Usuários e Perfis (com edição/exclusão e reset de senha),
 Relatórios, editar/excluir com checagem de dependências, health check e logging estruturado —
 ponta a ponta (Domain → Application → Infrastructure → API), com testes unitários das regras
-de negócio críticas e testes de integração contra SQL Server real. Schema do banco aplicado
-automaticamente via DbUp.
+de negócio críticas e testes de integração contra SQL Server real.
+Schema do banco aplicado automaticamente via DbUp.
 
-**Front-end**: cobre todo o núcleo do backend — Login (com renovação automática de sessão),
+**Front-end**: Cobre todo o núcleo do backend — Login (com renovação automática de sessão),
 Dashboard, Produtos, Categorias, Armazéns, Localizações, Estoque, Movimentações (incluindo
 Ajuste), Fornecedores, Clientes, Pedidos de Recebimento, Pedidos de Expedição (ambos com
 paginação), Relatórios, Usuários e Perfis (RN07: só Administrador acessa, com edição/exclusão/
-reset de senha), e troca de senha (qualquer usuário logado). Suporta múltiplos armazéns: toda
-tela que mostra ou seleciona uma localização exibe também o nome do armazém, já que o código
-de uma localização só é único dentro do próprio armazém. Produtos, Categorias, Fornecedores,
-Clientes, Armazéns, Localizações e Usuários têm edição e exclusão. Pedidos podem ser
-cancelados enquanto não estiverem concluídos. Confirmações e exclusões usam diálogos in-app
-(não `window.confirm`), com feedback via toast. 177 testes automatizados (Vitest + Testing
-Library) cobrindo toda página e componente da aplicação.
+reset de senha), e troca de senha (qualquer usuário logado).
+Suporta múltiplos armazéns: toda tela que mostra ou seleciona uma localização exibe também o nome do armazém, já que o código
+de uma localização só é único dentro do próprio armazém.
+Produtos, Categorias, Fornecedores, Clientes, Armazéns, Localizações e Usuários têm edição e exclusão.
+Pedidos podem ser cancelados enquanto não estiverem concluídos.
+Confirmações e exclusões usam diálogos in-app (não `window.confirm`), com feedback via toast.
+177 testes automatizados (Vitest + Testing Library) cobrindo toda página e componente da aplicação.
