@@ -1,0 +1,18 @@
+2026-11-05 22:20:28.960 -03:00 [DBG] Hosting starting
+2026-11-05 22:20:29.197 -03:00 [INF] User profile is available. Using 'C:\Users\Geraldo Luiz\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-11-05 22:20:30.028 -03:00 [INF] Now listening on: https://localhost:7100
+2026-11-05 22:20:30.036 -03:00 [INF] Now listening on: http://localhost:5100
+2026-11-05 22:20:30.248 -03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-05 22:20:30.267 -03:00 [INF] Hosting environment: Development
+2026-11-05 22:20:30.287 -03:00 [INF] Content root path: C:\Users\Geraldo Luiz\Desktop\Projetos Pessoais\GestaoArmazem\GestaoArmazem\src\GestaoArmazem.API
+2026-11-05 22:20:30.745 -03:00 [DBG] Hosting started
+2026-11-05 22:20:35.042 -03:00 [INF] Request starting HTTP/2 GET https://localhost:7100/swagger/index.html - null null
+2026-11-05 22:20:35.795 -03:00 [DBG] Response markup is scheduled to include Browser Link script injection.
+2026-11-05 22:20:35.975 -03:00 [DBG] Response markup was updated to include Browser Link script injection.
+2026-11-05 22:20:35.996 -03:00 [INF] Request finished HTTP/2 GET https://localhost:7100/swagger/index.html - 200 null text/html;charset=utf-8 978.5838ms
+2026-11-05 22:20:36.101 -03:00 [INF] Request starting HTTP/2 GET https://localhost:7100/_vs/browserLink - null null
+2026-11-05 22:20:36.102 -03:00 [INF] Request starting HTTP/2 GET https://localhost:7100/_framework/aspnetcore-browser-refresh.js - null null
+2026-11-05 22:20:36.150 -03:00 [INF] Request finished HTTP/2 GET https://localhost:7100/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 48.0076ms
+2026-11-05 22:20:36.313 -03:00 [INF] Request finished HTTP/2 GET https://localhost:7100/_vs/browserLink - 200 null text/javascript; charset=UTF-8 212.878ms
+2026-11-05 22:20:36.648 -03:00 [INF] Request starting HTTP/2 GET https://localhost:7100/swagger/v1/swagger.json - null null
+2026-11-05 22:20:37.338 -03:00 [INF] Request finished HTTP/2 GET https://localhost:7100/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 689.6405ms
