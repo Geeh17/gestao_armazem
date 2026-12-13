@@ -11,7 +11,8 @@ namespace GestaoArmazem.IntegrationTests;
 /// Foi assim que um bug de ordem de colunas no relatório de estoque baixo passou
 /// despercebido pelos testes unitários do back-end (ver RelatorioEstoqueBaixo_ abaixo).
 /// </summary>
-public class FluxoEstoqueTests : IClassFixture<IntegrationTestFixture>
+[Collection("Integracao")]
+public class FluxoEstoqueTests
 {
     private readonly HttpClient _client;
 
